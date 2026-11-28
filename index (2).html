@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Gestor de Banca</title>
+<meta name="theme-color" content="#0a1410" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="stylesheet" href="style.css?v=2.0.0" />
+<script>
+/* remove service workers/caches antigos para o GitHub Pages nunca ficar preso numa versão velha */
+(function(){try{
+  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}
+  if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}
+}catch(e){}})();
+window.onerror=function(m,s,l){var r=document.getElementById("root");if(r&&!r.children.length)r.innerHTML='<div style="color:#e8e0cc;padding:20px;font:12px monospace"><b style="color:#ef654f">Erro ao iniciar</b><br>'+m+' (linha '+l+')</div>';};
+</script>
+</head>
+<body>
+<div id="root"></div>
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script>
+/* plano B: se a pasta vendor/ não foi enviada ao GitHub, carrega o React da internet */
+if(!window.React||!window.ReactDOM){
+  document.write('<script src="https://unpkg.com/react@18.2.0/umd/react.production.min.js"><\/script><script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js"><\/script>');
+}
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="calc.js?v=2.0.0"></script>
+<script src="app.js?v=2.0.0"></script>
+<noscript>Ative o JavaScript para usar o Gestor de Banca.</noscript>
+</body>
+</html>

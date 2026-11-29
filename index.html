@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestão de Banca</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <nav>
+    <h1>Gestão de Banca</h1>
+    <button data-a="tab" data-t="painel">Painel</button>
+    <button data-a="tab" data-t="lancar">Lançar</button>
+    <button data-a="tab" data-t="projecao">Projeção</button>
+    <button data-a="tab" data-t="semanas">Semanas</button>
+    <button data-a="tab" data-t="espelho">Espelho</button>
+    <button data-a="tab" data-t="config">Config.</button>
+  </nav>
+  <main>
+    <div class="top"><h2 id="tit"></h2>
+      <label>Moeda <select id="moeda"><option value="BRL">R$ Real</option><option value="USD">US$ Dólar</option></select></label>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+<input type="file" id="restore" accept="application/json" hidden>
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
